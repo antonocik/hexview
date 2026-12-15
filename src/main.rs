@@ -60,7 +60,9 @@ fn parse_options(args: &[String]) -> Result<Options, String> {
     let mut index = 0;
     while index < args.len() {
         let value = |at: usize, flag: &str| -> Result<String, String> {
-            args.get(at + 1).cloned().ok_or_else(|| format!("{flag} needs a value"))
+            args.get(at + 1)
+                .cloned()
+                .ok_or_else(|| format!("{flag} needs a value"))
         };
         match args[index].as_str() {
             "--skip" => {
@@ -176,7 +178,8 @@ fn diff(args: &[String]) -> ExitCode {
         Ok(options) => options,
         Err(message) => return fail(&message),
     };
-    let (Some(left_path), Some(right_path)) = (options.positional.first(), options.positional.get(1))
+    let (Some(left_path), Some(right_path)) =
+        (options.positional.first(), options.positional.get(1))
     else {
         return fail("diff needs two files");
     };
@@ -202,7 +205,10 @@ fn diff(args: &[String]) -> ExitCode {
         ranges.len()
     ));
     for (start, end) in ranges {
-        emit(&format!("  [{start:#010x}..{end:#010x})  {} byte(s)", end - start));
+        emit(&format!(
+            "  [{start:#010x}..{end:#010x})  {} byte(s)",
+            end - start
+        ));
         emit(&format!("    left   {}", preview(&left, start, end)));
         emit(&format!("    right  {}", preview(&right, start, end)));
     }
@@ -223,7 +229,11 @@ fn preview(bytes: &[u8], start: usize, end: usize) -> String {
             _ => '.',
         })
         .collect();
-    let more = if end - start > slice.len() { " ..." } else { "" };
+    let more = if end - start > slice.len() {
+        " ..."
+    } else {
+        ""
+    };
     format!("{}{more}  |{text}|", hex.join(" "))
 }
 

@@ -140,7 +140,10 @@ mod tests {
 
     #[test]
     fn accepts_several_hex_styles() {
-        assert_eq!(parse_hex("de ad be ef").unwrap(), vec![0xde, 0xad, 0xbe, 0xef]);
+        assert_eq!(
+            parse_hex("de ad be ef").unwrap(),
+            vec![0xde, 0xad, 0xbe, 0xef]
+        );
         assert_eq!(parse_hex("deadbeef").unwrap(), vec![0xde, 0xad, 0xbe, 0xef]);
         assert_eq!(parse_hex("0xde,0xad").unwrap(), vec![0xde, 0xad]);
         assert_eq!(parse_hex("DE-AD").unwrap(), vec![0xde, 0xad]);

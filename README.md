@@ -1,5 +1,7 @@
 # hexview
 
+[![CI](https://github.com/antonocik/hexview/actions/workflows/ci.yml/badge.svg)](https://github.com/antonocik/hexview/actions/workflows/ci.yml)
+
 A read-only hex viewer with byte-pattern search and a byte-level diff of two files.
 
 ```

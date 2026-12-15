@@ -37,7 +37,10 @@ fn honours_skip_and_length() {
     assert_eq!(code, 0);
     assert!(stdout.contains("34 35 36"), "got: {stdout}");
     assert!(!stdout.contains("37"), "read past --length: {stdout}");
-    assert!(stdout.starts_with("00000004"), "offset should keep the file position: {stdout}");
+    assert!(
+        stdout.starts_with("00000004"),
+        "offset should keep the file position: {stdout}"
+    );
     std::fs::remove_file(path).ok();
 }
 
@@ -88,7 +91,10 @@ fn diff_shows_ranges_and_exits_one() {
     let right = fixture("diff-b", b"abXYef");
     let (stdout, _, code) = run(&["diff", left.to_str().unwrap(), right.to_str().unwrap()]);
     assert_eq!(code, 1);
-    assert!(stdout.contains("1 range(s), 2 byte(s) differ"), "got: {stdout}");
+    assert!(
+        stdout.contains("1 range(s), 2 byte(s) differ"),
+        "got: {stdout}"
+    );
     assert!(stdout.contains("left   63 64"), "got: {stdout}");
     assert!(stdout.contains("right  58 59"), "got: {stdout}");
     std::fs::remove_file(left).ok();
