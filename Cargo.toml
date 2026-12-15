@@ -1,0 +1,8 @@
+[package]
+name = "hexview"
+version = "0.1.0"
+edition = "2021"
+description = "Read-only hex viewer with byte-pattern search and a byte-level diff of two files."
+license = "MIT"
+
+[dependencies]
